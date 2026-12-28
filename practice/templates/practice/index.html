@@ -1,0 +1,44 @@
+{% load static %}<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kenban: learn piano through J-pop</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎹</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{% static 'practice/css/app.css' %}">
+</head>
+<body>
+<main>
+  <div class="wrap">
+    <header class="top">
+      <div class="brand">
+        <span class="kanji">鍵盤</span>
+        <span class="tag">Learn the piano with the J-pop you love</span>
+      </div>
+      <div class="tools">
+        <label>Key labels
+          <select id="labels">
+            <option value="letters">C D E</option>
+            <option value="solfege">ドレミ</option>
+            <option value="computer">Computer keys</option>
+            <option value="off">None</option>
+          </select>
+        </label>
+        <button class="btn" id="ble" type="button">Bluetooth piano</button>
+        <button class="btn ghost" id="midi" type="button">USB piano</button>
+      </div>
+    </header>
+    <div id="toast" aria-live="polite"></div>
+    <nav class="tabs" id="tabs" role="tablist"></nav>
+    <section class="panel" id="panel"></section>
+  </div>
+</main>
+<div class="dock" aria-label="Piano keyboard">
+  <div class="kb-scroll" id="kbScroll"><div class="kb"><canvas id="fall" hidden aria-hidden="true"></canvas><div class="keys" id="keys"></div></div></div>
+</div>
+<script src="{% static 'practice/js/app.js' %}"></script>
+</body>
+</html>
